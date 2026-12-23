@@ -29,6 +29,9 @@ export class NetworkClient {
   }
 
   getDefaultWsUrl() {
+    // Static hosts (Netlify) can't run the room server: set VITE_WS_URL to where it is hosted
+    const configured = import.meta.env?.VITE_WS_URL;
+    if (configured) return configured;
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     return `${proto}//${window.location.host}/ws`;
   }
